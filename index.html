@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Star Wars Trivia — Hardcore Edition</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="stars"></div>
+  <div id="stars2"></div>
+  <div id="stars3"></div>
+
+  <div id="app">
+
+    <!-- TITLE SCREEN -->
+    <section id="screen-title" class="screen active">
+      <div class="title-crawl-container">
+        <div class="title-logo">
+          <span class="title-episode">STAR WARS</span>
+          <span class="title-sub">HARDCORE TRIVIA</span>
+          <p class="title-warning">This is not for casual fans.<br>Only true Jedi scholars need apply.</p>
+        </div>
+      </div>
+      <div class="title-actions">
+        <div class="difficulty-selector">
+          <label>Select your path:</label>
+          <div class="diff-buttons">
+            <button class="diff-btn active" data-diff="padawan">Padawan <span>(Hard)</span></button>
+            <button class="diff-btn" data-diff="jedi">Jedi Knight <span>(Harder)</span></button>
+            <button class="diff-btn" data-diff="master">Jedi Master <span>(Brutal)</span></button>
+          </div>
+        </div>
+        <div class="category-selector">
+          <label>Categories (select all that apply):</label>
+          <div class="cat-buttons">
+            <button class="cat-btn active" data-cat="canon">Canon</button>
+            <button class="cat-btn active" data-cat="legends">Legends/EU</button>
+            <button class="cat-btn active" data-cat="lore">Lore &amp; Tech</button>
+            <button class="cat-btn active" data-cat="behind">Behind the Scenes</button>
+          </div>
+        </div>
+        <button id="btn-start" class="btn-primary">BEGIN YOUR TRIAL</button>
+      </div>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="screen-quiz" class="screen">
+      <header class="quiz-header">
+        <div class="hud-left">
+          <span class="hud-label">QUESTION</span>
+          <span id="q-counter" class="hud-value">1 / 10</span>
+        </div>
+        <div class="hud-center">
+          <div id="timer-bar-wrap">
+            <div id="timer-bar"></div>
+          </div>
+          <span id="timer-label">30</span>
+        </div>
+        <div class="hud-right">
+          <span class="hud-label">SCORE</span>
+          <span id="score-display" class="hud-value">0</span>
+        </div>
+      </header>
+
+      <div id="streak-display" class="streak hidden">
+        <span id="streak-text"></span>
+      </div>
+
+      <div id="question-card" class="card">
+        <div id="q-category-badge" class="category-badge">CANON</div>
+        <div id="q-difficulty-badge" class="difficulty-badge">PADAWAN</div>
+        <p id="q-text" class="question-text"></p>
+        <div id="q-image-wrap" class="q-image-wrap hidden">
+          <img id="q-image" src="" alt="Question visual" />
+        </div>
+      </div>
+
+      <div id="answers-grid" class="answers-grid"></div>
+
+      <div id="feedback-panel" class="feedback-panel hidden">
+        <div id="feedback-icon"></div>
+        <p id="feedback-text"></p>
+        <p id="feedback-lore" class="feedback-lore"></p>
+        <button id="btn-next" class="btn-primary">NEXT QUESTION</button>
+      </div>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="screen-results" class="screen">
+      <div class="results-container">
+        <div id="results-rank-icon" class="rank-icon"></div>
+        <h2 id="results-rank-title" class="rank-title"></h2>
+        <p id="results-rank-desc" class="rank-desc"></p>
+        <div class="score-breakdown">
+          <div class="score-stat">
+            <span class="stat-value" id="res-correct">0</span>
+            <span class="stat-label">Correct</span>
+          </div>
+          <div class="score-stat">
+            <span class="stat-value" id="res-total">0</span>
+            <span class="stat-label">Total</span>
+          </div>
+          <div class="score-stat">
+            <span class="stat-value" id="res-score">0</span>
+            <span class="stat-label">Points</span>
+          </div>
+          <div class="score-stat">
+            <span class="stat-value" id="res-streak">0</span>
+            <span class="stat-label">Best Streak</span>
+          </div>
+        </div>
+        <div id="results-missed" class="missed-section hidden">
+          <h3>Questions You Missed</h3>
+          <ul id="missed-list"></ul>
+        </div>
+        <div class="results-actions">
+          <button id="btn-retry" class="btn-primary">TRY AGAIN</button>
+          <button id="btn-home" class="btn-secondary">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
